@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk Orders — Kashmir Feed & Fodder</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop / Catalog</a>
+        <a href="bulk.html" class="active">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Bulk & Wholesale Inquiry</h1>
+    <p style="margin-bottom:1.5rem;max-width:680px;">Supplying dairy farms, cooperatives, and retail <em>gass/dana</em> shops across Kashmir. Submit your requirement below to get a wholesale quote directly on WhatsApp.</p>
+
+    <div class="form-card">
+      <form id="bulkForm">
+        <div class="form-group">
+          <label>Name / Farm or Shop Name</label>
+          <input type="text" id="bName" required placeholder="e.g., Gulshan Dairy Farm" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp Number</label>
+          <input type="tel" id="bPhone" required placeholder="e.g., 98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <select id="bDistrict">
+            <option>Srinagar</option><option>Anantnag</option><option>Pulwama</option>
+            <option>Baramulla</option><option>Budgam</option><option>Shopian</option>
+            <option>Kulgam</option><option>Ganderbal</option><option>Kupwara</option><option>Bandipora</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Items & Approximate Quantity</label>
+          <textarea id="bDetails" rows="4" required placeholder="e.g., 20 bags Amul Power Dan, 15 bags Mota Chokar, 50 bales Khushk Gaas"></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp">Send Bulk Inquiry on WhatsApp</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kashmir Feed & Fodder | Direct Wholesale Desk: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("bulkForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const msg = `Assalamu Alaikum! Bulk Order Inquiry:\nName: ${bName.value}\nPhone: ${bPhone.value}\nDistrict: ${bDistrict.value}\nRequirement:\n${bDetails.value}`;
+      window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin / Host Control — Kashmir Feed & Fodder</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop / Catalog</a>
+        <a href="bulk.html">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html" class="active">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Admin / Host Control Panel</h1>
+
+    <!-- PIN Login Box -->
+    <div id="loginBox" class="form-card" style="max-width:420px;">
+      <h3>Host Login</h3>
+      <p style="font-size:0.9rem;color:#6b7280;margin:0.4rem 0 1rem;">Enter your Admin PIN to update prices, stock quantities, or add new products. (Default PIN: <strong>1234</strong>)</p>
+      <div class="form-group">
+        <label>Admin PIN</label>
+        <input type="password" id="pinInput" placeholder="Enter PIN" />
+      </div>
+      <button class="btn btn-primary" onclick="checkPin()">Unlock Panel</button>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" style="display:none;">
+      <div class="controls" style="justify-content:space-between;align-items:center;">
+        <div>
+          <strong>Manage Inventory & Prices</strong><br />
+          <small style="color:#6b7280;">Changes save immediately on this device. Click <em>Download Updated app.js</em> and re-upload to Netlify to update all customers.</small>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="downloadUpdatedAppJs()">Download Updated app.js</button>
+          <button class="btn btn-danger" onclick="resetCatalog()">Reset Defaults</button>
+        </div>
+      </div>
+
+      <!-- Add New Product Form -->
+      <div class="form-card" style="max-width:100%;margin-bottom:1.5rem;">
+        <h3 style="margin-bottom:0.8rem;">Add New Product</h3>
+        <form id="addProductForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
+          <input type="text" id="pName" placeholder="Product Name" required style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;" />
+          <input type="text" id="pLocal" placeholder="Local Kashmiri Name" style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;" />
+          <select id="pCat" style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;">
+            <option>Local Fodder</option>
+            <option>Bran, Grains & Khal</option>
+            <option>Packaged Brands</option>
+          </select>
+          <input type="number" id="pPrice" placeholder="Price (₹)" min="1" required style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;" />
+          <input type="number" id="pStock" placeholder="Stock Qty" min="0" value="25" required style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;" />
+          <input type="text" id="pUnit" placeholder="Unit (e.g., 50kg Bag)" required style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;" />
+          <input type="text" id="pDesc" placeholder="Short description" required style="padding:0.6rem;border:1px solid #e5e7eb;border-radius:6px;grid-column:1 / -1;" />
+          <button type="submit" class="btn btn-primary" style="grid-column:1 / -1;">+ Add Product to Catalog</button>
+        </form>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price (₹)</th>
+              <th>Stock Qty</th>
+              <th>Unit</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kashmir Feed & Fodder | WhatsApp / Phone: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function checkPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        renderAdminTable();
+      } else {
+        alert("Incorrect PIN. Please try again.");
+      }
+    }
+
+    function renderAdminTable() {
+      const products = getProducts();
+      document.getElementById("adminRows").innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong><br /><small style="color:#6b7280;">${p.local}</small></td>
+          <td>${p.category}</td>
+          <td><input type="number" id="price-${p.id}" value="${p.price}" min="1" /></td>
+          <td><input type="number" id="stock-${p.id}" value="${p.stock === undefined ? 10 : p.stock}" min="0" /></td>
+          <td>${p.unit}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-primary" style="padding:0.35rem 0.7rem;font-size:0.82rem;" onclick="updateItem(${p.id})">Save</button>
+            <button class="btn btn-danger" style="padding:0.35rem 0.7rem;font-size:0.82rem;margin-left:0.25rem;" onclick="deleteItem(${p.id})">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateItem(id) {
+      const products = getProducts();
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      item.price = Number(document.getElementById("price-" + id).value) || item.price;
+      item.stock = Math.max(0, Number(document.getElementById("stock-" + id).value) || 0);
+      saveProducts(products);
+      alert(`Updated "${item.name}" — ₹${item.price}, Stock: ${item.stock}`);
+    }
+
+    function deleteItem(id) {
+      if (!confirm("Delete this product from the catalog?")) return;
+      const products = getProducts().filter(p => p.id !== id);
+      saveProducts(products);
+      renderAdminTable();
+    }
+
+    function resetCatalog() {
+      if (!confirm("Reset all prices, stock, and products back to the default 29 items?")) return;
+      localStorage.removeItem(PRODUCTS_KEY);
+      renderAdminTable();
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const products = getProducts();
+      const nextId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+      products.unshift({
+        id: nextId,
+        name: document.getElementById("pName").value.trim(),
+        local: document.getElementById("pLocal").value.trim() || "-",
+        category: document.getElementById("pCat").value,
+        price: Number(document.getElementById("pPrice").value),
+        stock: Number(document.getElementById("pStock").value),
+        unit: document.getElementById("pUnit").value.trim(),
+        desc: document.getElementById("pDesc").value.trim()
+      });
+      saveProducts(products);
+      this.reset();
+      document.getElementById("pStock").value = 25;
+      renderAdminTable();
+      alert("New product added!");
+    });
+
+    function downloadUpdatedAppJs() {
+      const productsJson = JSON.stringify(getProducts(), null, 2);
+      const updatedCode = `const SHOP_WHATSAPP_NUMBER = "${SHOP_WHATSAPP_NUMBER}";
+const ADMIN_PIN = "${ADMIN_PIN}";
+const CART_KEY = "${CART_KEY}";
+const PRODUCTS_KEY = "${PRODUCTS_KEY}";
+
+const DEFAULT_PRODUCTS = ${productsJson};
+
+function getProducts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PRODUCTS_KEY));
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch {}
+  return DEFAULT_PRODUCTS;
+}
+
+function saveProducts(list) {
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(list));
+}
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById("cart-count");
+  if (!badge) return;
+  const totalQty = getCart().reduce((sum, item) => sum + item.qty, 0);
+  badge.textContent = totalQty;
+}
+
+function addToCart(productId) {
+  const products = getProducts();
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  if (product.stock !== undefined && product.stock <= 0) {
+    alert(product.name + " is currently out of stock.");
+    return;
+  }
+  const cart = getCart();
+  const existing = cart.find(i => i.id === productId);
+  if (existing) {
+    if (product.stock !== undefined && existing.qty >= product.stock) {
+      alert("Only " + product.stock + " available in stock.");
+      return;
+    }
+    existing.qty += 1;
+    existing.price = product.price;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price, unit: product.unit, qty: 1 });
+  }
+  saveCart(cart);
+  alert(product.name + " added to your cart.");
+}
+
+function changeQty(productId, delta) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(i => i.id !== productId);
+  }
+  saveCart(cart);
+  if (typeof renderCartPage === "function") renderCartPage();
+}
+
+function removeItem(productId) {
+  const cart = getCart().filter(i => i.id !== productId);
+  saveCart(cart);
+  if (typeof renderCartPage === "function") renderCartPage();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+document.addEventListener("DOMContentLoaded", updateCartBadge);
+`;
+      const blob = new Blob([updatedCode], { type: "application/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "app.js";
+      a.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart & Checkout — Kashmir Feed & Fodder</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop / Catalog</a>
+        <a href="bulk.html">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Your Cart & Online Checkout</h1>
+
+    <div class="cart-layout">
+      <div class="card">
+        <h3>Selected Items</h3>
+        <div id="cartItems" style="margin-top:0.75rem;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Order Summary & Checkout</h3>
+        <div style="margin:0.85rem 0;">
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+          <div class="summary-row"><span>Delivery (Free over ₹5,000)</span><span id="delivery">₹0</span></div>
+          <div class="summary-row summary-total"><span>Total</span><span id="total">₹0</span></div>
+        </div>
+
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="cName" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="cPhone" required />
+          </div>
+          <div class="form-group">
+            <label>Delivery Address / Village & District</label>
+            <textarea id="cAddress" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="cPayment">
+              <option>Cash on Delivery (COD)</option>
+              <option>UPI / Online Transfer on Confirmation</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Place Order via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kashmir Feed & Fodder | WhatsApp / Phone: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function renderCartPage() {
+      const cart = getCart();
+      const box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = `<p style="color:#6b7280;">Your cart is empty. <a href="shop.html">Browse products</a> to add items.</p>`;
+        document.getElementById("subtotal").textContent = "₹0";
+        document.getElementById("delivery").textContent = "₹0";
+        document.getElementById("total").textContent = "₹0";
+        return;
+      }
+      let subtotal = 0;
+      box.innerHTML = cart.map(item => {
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br />
+              <small>~₹${item.price} / ${item.unit}</small>
+            </div>
+            <div>
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span style="margin:0 0.5rem;font-weight:600;">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <span style="margin-left:0.75rem;font-weight:700;">₹${lineTotal}</span>
+              <button class="qty-btn" style="margin-left:0.5rem;color:#b91c1c;" onclick="removeItem(${item.id})">×</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const delivery = subtotal >= 5000 ? 0 : 250;
+      document.getElementById("subtotal").textContent = `₹${subtotal}`;
+      document.getElementById("delivery").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("total").textContent = `₹${subtotal + delivery}`;
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const cart = getCart();
+      if (cart.length === 0) return alert("Your cart is empty.");
+      const orderId = "KFF-" + Math.floor(100000 + Math.random() * 900000);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivery = subtotal >= 5000 ? 0 : 250;
+      const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} (~₹${i.price * i.qty})`).join("\n");
+      const msg = `Assalamu Alaikum! New Online Order (${orderId}):\n\n${lines}\n\nSubtotal: ₹${subtotal}\nDelivery: ${delivery === 0 ? "FREE" : "₹" + delivery}\nEstimated Total: ₹${subtotal + delivery}\n\nCustomer: ${cName.value}\nPhone: ${cPhone.value}\nAddress: ${cAddress.value}\nPayment: ${cPayment.value}`;
+      window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    renderCartPage();
+  </script>
+</body>
+</html>

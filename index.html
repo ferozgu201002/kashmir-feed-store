@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kashmir Feed & Fodder — Home</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop / Catalog</a>
+        <a href="bulk.html">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Quality Cattle Feed & Fodder Across Kashmir</h1>
+      <p>Order local dry fodder, grains, oil cakes, and trusted dairy feed brands online for doorstep delivery or farm pickup.</p>
+      <a href="shop.html" class="btn">Browse Catalog</a>
+      <a href="bulk.html" class="btn" style="background:#fff;margin-left:0.5rem;">Request Bulk Quote</a>
+    </section>
+
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="grid" style="margin-bottom:2.5rem;">
+        <div class="card">
+          <h3>Local Fodder</h3>
+          <p class="local-name">Khushk Gaas, Paal, Kanak Toori, Makai Karbi & Silage</p>
+          <a href="shop.html?category=Local+Fodder" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Fodder</a>
+        </div>
+        <div class="card">
+          <h3>Bran, Grains & Khal</h3>
+          <p class="local-name">Chokar, Sarson Khal, Binola Khal, Churi, Gur & Namak</p>
+          <a href="shop.html?category=Bran%2C+Grains+%26+Khal" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Bran & Khal</a>
+        </div>
+        <div class="card">
+          <h3>Packaged Brands</h3>
+          <p class="local-name">Amul, Dehkan, Holstein, Godrej, Chinar, Jhelum & more</p>
+          <a href="shop.html?category=Packaged+Brands" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Brands</a>
+        </div>
+      </div>
+
+      <h2 class="section-title">Valley Bestsellers</h2>
+      <div class="grid" id="bestsellers"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kashmir Feed & Fodder | WhatsApp / Phone: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const featuredIds = [14, 6, 7, 1];
+    document.getElementById("bestsellers").innerHTML = getProducts()
+      .filter(p => featuredIds.includes(p.id))
+      .map(p => {
+        const inStock = (p.stock === undefined ? 10 : p.stock) > 0;
+        return `
+        <div class="card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <span class="stock-badge ${inStock ? 'in-stock' : 'out-stock'}">${inStock ? 'Stock: ' + p.stock : 'Out of Stock'}</span>
+            <h3>${p.name}</h3>
+            <div class="local-name">${p.local}</div>
+            <p>${p.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">~₹${p.price} / ${p.unit}</span>
+            <button class="btn btn-primary" ${inStock ? '' : 'disabled'} onclick="addToCart(${p.id})">${inStock ? '+ Add' : 'Sold Out'}</button>
+          </div>
+        </div>`;
+      }).join("");
+  </script>
+</body>
+</html>

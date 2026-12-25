@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Catalog — Kashmir Feed & Fodder</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop / Catalog</a>
+        <a href="bulk.html">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Complete Kashmiri Cattle Feed & Fodder Catalog</h1>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search by English or Kashmiri name (e.g., Chokar, Amul, Paal)..." oninput="renderShop()" />
+      <button class="filter-btn active" onclick="setCat('All', this)">All</button>
+      <button class="filter-btn" onclick="setCat('Local Fodder', this)">Local Fodder</button>
+      <button class="filter-btn" onclick="setCat('Bran, Grains & Khal', this)">Bran, Grains & Khal</button>
+      <button class="filter-btn" onclick="setCat('Packaged Brands', this)">Packaged Brands</button>
+    </div>
+
+    <div class="grid" id="shopGrid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kashmir Feed & Fodder | WhatsApp / Phone: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentCategory = params.get("category") || "All";
+
+    function setCat(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderShop();
+    }
+
+    function renderShop() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = getProducts().filter(p => {
+        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.local.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("shopGrid").innerHTML = filtered.length
+        ? filtered.map(p => {
+            const inStock = (p.stock === undefined ? 10 : p.stock) > 0;
+            return `
+            <div class="card">
+              <div>
+                <span class="badge">${p.category}</span>
+                <span class="stock-badge ${inStock ? 'in-stock' : 'out-stock'}">${inStock ? 'Stock: ' + p.stock : 'Out of Stock'}</span>
+                <h3>${p.name}</h3>
+                <div class="local-name">${p.local}</div>
+                <p>${p.desc}</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">~₹${p.price} / ${p.unit}</span>
+                <button class="btn btn-primary" ${inStock ? '' : 'disabled'} onclick="addToCart(${p.id})">${inStock ? '+ Add' : 'Sold Out'}</button>
+              </div>
+            </div>`;
+          }).join("")
+        : `<p>No matching products found.</p>`;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.textContent.trim() === currentCategory);
+    });
+    renderShop();
+  </script>
+</body>
+</html>
