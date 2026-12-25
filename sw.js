@@ -1,4 +1,4 @@
-const CACHE_NAME = "kashmir-feed-admin-v2";
+const CACHE_NAME = "kashmir-feed-admin-v3";
 const ASSETS = [
   "./",
   "index.html",
