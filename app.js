@@ -1,5 +1,5 @@
 const SHOP_WHATSAPP_NUMBER = "919858829155";
-const ADMIN_PIN = "1234";
+const ADMIN_PIN = "09091988";
 const CART_KEY = "kashmir_feed_cart_v1";
 const PRODUCTS_KEY = "kashmir_feed_products_v1";
 
