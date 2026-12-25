@@ -5,6 +5,16 @@ const PRODUCTS_KEY = "kashmir_feed_products_v1";
 
 const DEFAULT_PRODUCTS = [
   {
+    "id": 31,
+    "name": "AAAA",
+    "local": "AAAA",
+    "category": "Local Fodder",
+    "price": 666,
+    "stock": 666,
+    "unit": "/BAG",
+    "desc": "AAAA"
+  },
+  {
     "id": 30,
     "name": "HOKH GASS",
     "local": "LAV",
