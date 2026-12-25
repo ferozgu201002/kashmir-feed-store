@@ -5,6 +5,16 @@ const PRODUCTS_KEY = "kashmir_feed_products_v1";
 
 const DEFAULT_PRODUCTS = [
   {
+    "id": 30,
+    "name": "HOKH GASS",
+    "local": "LAV",
+    "category": "Local Fodder",
+    "price": 3000,
+    "stock": 2000,
+    "unit": "/100 LAV",
+    "desc": "KASHMIRI LUV"
+  },
+  {
     "id": 1,
     "name": "Khushk Gaas (Dry Grass / Hay)",
     "local": "Khushk Gaas / Gaas",
