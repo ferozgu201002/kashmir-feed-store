@@ -1,12 +1,10 @@
 const SHOP_WHATSAPP_NUMBER = "919858829155";
-const ADMIN_PIN = "1234"; // Change this PIN to secure your Admin / Host panel
+const ADMIN_PIN = "1234";
 const CART_KEY = "kashmir_feed_cart_v1";
 const PRODUCTS_KEY = "kashmir_feed_products_v1";
 
-// Your live Google Sheets CSV link
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-PhknuNFwEvV2D9EpkzAAFTZpc95PblLLU7V763wfZWbWz2Amex03misKJJoMylKyIQHENCH4sWZ-/pub?gid=1808085016&single=true&output=csv";
 
-// Fallback catalog if a customer opens the app offline before the first sync
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Khushk Gaas (Dry Grass / Hay)", local: "Khushk Gaas / Gaas", category: "Local Fodder", price: 320, stock: 50, unit: "Per Bale", desc: "Sun-dried meadow grass and hay bales ideal for winter feeding." },
   { id: 2, name: "Paddy Straw (Rice Straw)", local: "Paal / Dhaani Paal", category: "Local Fodder", price: 220, stock: 80, unit: "Per Bundle", desc: "Clean, dry rice straw used as daily roughage across Kashmiri dairies." },
@@ -29,4 +27,149 @@ const DEFAULT_PRODUCTS = [
   { id: 19, name: "Tiwana Cattle Feed", local: "Tiwana Balanced Feed", category: "Packaged Brands", price: 1390, stock: 20, unit: "50kg Bag", desc: "Quality dairy ration for consistent milk fat and SNF." },
   { id: 20, name: "Shalimar Cattle Feed", local: "Shalimar", category: "Packaged Brands", price: 1320, stock: 30, unit: "50kg Bag", desc: "Popular regional feed brand for daily dairy maintenance." },
   { id: 21, name: "Chinar Feeds", local: "Chinar", category: "Packaged Brands", price: 1290, stock: 35, unit: "50kg Bag", desc: "Locally trusted cattle feed formulated for Kashmiri climate." },
-  { id: 22, name: "Jhelum Feeds", local: "Jhelum", category: "Packaged Brands", price: 1280, stock: 30, unit: "50kg Bag", desc:
+  { id: 22, name: "Jhelum Feeds", local: "Jhelum", category: "Packaged Brands", price: 1280, stock: 30, unit: "50kg Bag", desc: "Balanced mash and pellet feed for cows and calves." },
+  { id: 23, name: "KPC Feeds", local: "KPC", category: "Packaged Brands", price: 1300, stock: 25, unit: "50kg Bag", desc: "Quality feed supporting steady milk yield." },
+  { id: 24, name: "JK Gold", local: "JK Gold", category: "Packaged Brands", price: 1350, stock: 25, unit: "50kg Bag", desc: "Nutrient-rich cattle feed available across Kashmir markets." },
+  { id: 25, name: "Cargill", local: "Cargill Cattle Feed", category: "Packaged Brands", price: 1550, stock: 20, unit: "50kg Bag", desc: "Advanced dairy nutrition for commercial farms." },
+  { id: 26, name: "Sardar", local: "Sardar Calf Starter", category: "Packaged Brands", price: 950, stock: 25, unit: "25kg Bag", desc: "Specialized nutrition for healthy calf growth." },
+  { id: 27, name: "Doru Feeds", local: "Doru", category: "Packaged Brands", price: 1250, stock: 30, unit: "50kg Bag", desc: "Trusted local animal feed stocked across South Kashmir." },
+  { id: 28, name: "Almeezan Feeds", local: "Almeezan", category: "Packaged Brands", price: 1270, stock: 25, unit: "50kg Bag", desc: "Balanced daily cattle feed for local dairy owners." },
+  { id: 29, name: "Farooqi Animal Feeds", local: "Farooqi", category: "Packaged Brands", price: 1260, stock: 25, unit: "50kg Bag", desc: "Quality cattle ration made for Kashmiri herds." }
+];
+
+function getProducts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PRODUCTS_KEY));
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch (e) {}
+  return DEFAULT_PRODUCTS;
+}
+
+function saveProducts(list) {
+  try {
+    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+    else if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+    else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+    } else { cell += ch; }
+  }
+  if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+  if (rows.length < 2) return [];
+  const headers = rows.shift().map(h => h.toLowerCase().trim());
+  return rows.map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+    return {
+      id: Number(obj.id),
+      name: obj.name,
+      local: obj.local || "",
+      category: obj.category || "Local Fodder",
+      price: Number(obj.price) || 0,
+      stock: obj.stock !== "" ? Number(obj.stock) : 10,
+      unit: obj.unit || "",
+      desc: obj.desc || ""
+    };
+  }).filter(p => p.id && p.name);
+}
+
+async function syncProductsFromSheet() {
+  if (!SHEET_CSV_URL) return;
+  try {
+    const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+    const res = await fetch(SHEET_CSV_URL + sep + "t=" + Date.now());
+    if (!res.ok) return;
+    const csv = await res.text();
+    const list = parseCSV(csv);
+    if (list.length > 0) {
+      saveProducts(list);
+      if (typeof window.renderShop === "function") window.renderShop();
+      if (typeof window.renderBestsellers === "function") window.renderBestsellers();
+      if (typeof window.renderAdminTable === "function") window.renderAdminTable();
+    }
+  } catch (e) {
+    console.warn("Sheet sync failed, using default/cached catalog:", e);
+  }
+}
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById("cart-count");
+  if (!badge) return;
+  const totalQty = getCart().reduce((sum, item) => sum + item.qty, 0);
+  badge.textContent = totalQty;
+}
+
+function addToCart(productId) {
+  const products = getProducts();
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  if (product.stock !== undefined && product.stock <= 0) {
+    alert(product.name + " is currently out of stock.");
+    return;
+  }
+  const cart = getCart();
+  const existing = cart.find(i => i.id === productId);
+  if (existing) {
+    if (product.stock !== undefined && existing.qty >= product.stock) {
+      alert("Only " + product.stock + " available in stock.");
+      return;
+    }
+    existing.qty += 1;
+    existing.price = product.price;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price, unit: product.unit, qty: 1 });
+  }
+  saveCart(cart);
+  alert(product.name + " added to your cart.");
+}
+
+function changeQty(productId, delta) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(i => i.id !== productId);
+  }
+  saveCart(cart);
+  if (typeof window.renderCartPage === "function") window.renderCartPage();
+}
+
+function removeItem(productId) {
+  const cart = getCart().filter(i => i.id !== productId);
+  saveCart(cart);
+  if (typeof window.renderCartPage === "function") window.renderCartPage();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateCartBadge();
+  syncProductsFromSheet();
+});
