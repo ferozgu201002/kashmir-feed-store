@@ -1,4 +1,4 @@
-const CACHE_NAME = "kashmir-feed-admin-v5";
+const CACHE_NAME = "kashmir-feed-network-first";
 const ASSETS = [
   "./",
   "index.html",
@@ -29,8 +29,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-First: Always fetch the newest file online first.
+// Only fall back to cache if the user is offline.
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
