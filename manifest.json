@@ -1,24 +1,16 @@
 {
-  "name": "Feroz Ahmad Tantray — Teaching & Courses",
-  "short_name": "Feroz Tantray",
-  "description": "Computer Science, Mathematics, and Science courses, ATL projects, and student registration.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "Kashmir Feed & Fodder",
+  "short_name": "KFF Store",
+  "description": "Order Kashmiri cattle feed, local fodder, and dairy brands online.",
+  "start_url": "index.html",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#f1f5f3",
-  "theme_color": "#0f3d2e",
+  "background_color": "#f4f7f4",
+  "theme_color": "#1b5e20",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

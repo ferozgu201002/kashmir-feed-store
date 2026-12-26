@@ -3,123 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feroz Ahmad Tantray | Teacher, Educator & STEM Mentor</title>
-  <meta name="theme-color" content="#0f3d2e" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Feroz Tantray" />
+  <title>Kashmir Feed & Fodder — Home</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">Feroz <span>Tantray</span></a>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Kashmir <span>Feed & Fodder</span></a>
       <nav>
-        <ul>
-          <li><a href="index.html" class="active">About Me</a></li>
-          <li><a href="courses.html">Courses</a></li>
-          <li><a href="videos.html">Videos</a></li>
-          <li><a href="register.html">Register / Buy</a></li>
-          <li><a href="resources.html">Projects &amp; Resources</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop / Catalog</a>
+        <a href="bulk.html">Bulk Orders</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero hero-split">
-      <div class="hero-text">
-        <h1>Feroz Ahmad Tantray</h1>
-        <p class="subtitle">
-          Computer Science, Mathematics &amp; Science Educator and STEM Mentor (Classes 6–10).
-        </p>
-        <div class="btn-group">
-          <a href="courses.html" class="btn btn-primary">Explore Courses</a>
-          <a href="register.html" class="btn btn-outline">Enroll / Register</a>
-        </div>
-      </div>
-      <div class="hero-portrait-wrap">
-        <img src="feroz-portrait.png" alt="Feroz Ahmad Tantray" class="hero-portrait" />
-      </div>
+    <section class="hero">
+      <h1>Quality Cattle Feed & Fodder Across Kashmir</h1>
+      <p>Order local dry fodder, grains, oil cakes, and trusted dairy feed brands online for doorstep delivery or farm pickup.</p>
+      <a href="shop.html" class="btn">Browse Catalog</a>
+      <a href="bulk.html" class="btn" style="background:#fff;margin-left:0.5rem;">Request Bulk Quote</a>
     </section>
 
-    <h2 class="section-title">About My Teaching</h2>
-    <div class="card">
-      <p>
-        I am passionate about making Computer Science, Mathematics, and Science intuitive and practical for middle and high school students. Rather than rote memorization, my classes combine clear fundamentals with hands-on projects—from Holistic Progress Card (HPC) activities to Arduino, Raspberry Pi, and custom mobile apps built with MIT App Inventor.
-      </p>
-      <p style="margin-bottom:0;">
-        Based in Jammu &amp; Kashmir (Anantnag), I mentor students in classroom settings as well as through focused private tutoring sessions designed to build lasting confidence.
-      </p>
-    </div>
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="grid" style="margin-bottom:2.5rem;">
+        <div class="card">
+          <h3>Local Fodder</h3>
+          <p class="local-name">Khushk Gaas, Paal, Kanak Toori, Makai Karbi & Silage</p>
+          <a href="shop.html?category=Local+Fodder" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Fodder</a>
+        </div>
+        <div class="card">
+          <h3>Bran, Grains & Khal</h3>
+          <p class="local-name">Chokar, Sarson Khal, Binola Khal, Churi, Gur & Namak</p>
+          <a href="shop.html?category=Bran%2C+Grains+%26+Khal" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Bran & Khal</a>
+        </div>
+        <div class="card">
+          <h3>Packaged Brands</h3>
+          <p class="local-name">Amul, Dehkan, Holstein, Godrej, Chinar, Jhelum & more</p>
+          <a href="shop.html?category=Packaged+Brands" class="btn btn-primary" style="margin-top:1rem;text-align:center;">View Brands</a>
+        </div>
+      </div>
 
-    <h2 class="section-title">Experience</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="badge">Teaching Experience</span>
-        <h3>TGT Computer Science</h3>
-        <p class="meta">Army Goodwill Public School &bull; 4 Years</p>
-        <p>Worked as a TGT Computer Science teacher at the prestigious Army Goodwill Public School for four years, guiding students in Computer Science fundamentals, practical labs, and Holistic Progress Card (HPC) activities.</p>
-      </div>
-      <div class="card">
-        <span class="badge">Tutoring &amp; Mentoring</span>
-        <h3>Mathematics, Science &amp; STEM Mentor</h3>
-        <p class="meta">Classes 6–10</p>
-        <p>Experienced in teaching Mathematics, Science, and Computer Science along with hands-on Atal Tinkering Lab (ATL) prototyping, Arduino, and MIT App Inventor projects.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">Academic Qualifications</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="badge">Postgraduate</span>
-        <h3>M.Tech in Computer Science &amp; Engineering</h3>
-        <p class="meta">Galgotias University (2018)</p>
-        <p>Specialized in advanced computing, research methodology, and network technologies.</p>
-      </div>
-      <div class="card">
-        <span class="badge">Undergraduate</span>
-        <h3>B.E. in Computer Science &amp; Engineering</h3>
-        <p class="meta">SSM College of Engineering / University of Kashmir (2011–12)</p>
-        <p>Strong engineering foundation in programming, algorithms, and computer systems.</p>
-      </div>
-      <div class="card">
-        <span class="badge">National Exam</span>
-        <h3>GATE Qualified (2018)</h3>
-        <p class="meta">Computer Science &amp; Information Technology</p>
-        <p>Qualified the national-level Graduate Aptitude Test in Engineering.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">Awards &amp; Achievements</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="badge">2026 Honor</span>
-        <h3>Illuminating Frontiers – Achiever</h3>
-        <p class="meta">September 2026 • Army Goodwill Schools</p>
-        <p>Honored for academic excellence, perseverance, and innovation; felicitated by the GOC-in-C, Northern Command.</p>
-      </div>
-      <div class="card">
-        <span class="badge">2025 Award</span>
-        <h3>Educational Rockstar Achiever’s Award</h3>
-        <p class="meta">2025 • Bharti Airtel Foundation</p>
-        <p>Secured 2nd Position in the Primary/Elementary Category for impactful classroom teaching.</p>
-      </div>
-      <div class="card">
-        <span class="badge">Publication</span>
-        <h3>Published Book Chapter</h3>
-        <p class="meta">Network Forensics &amp; Analysis</p>
-        <p>Authored a chapter on cryptocurrency in the <em>Handbook of Research on Network Forensics and Analysis Techniques</em>.</p>
-      </div>
+      <h2 class="section-title">Valley Bestsellers</h2>
+      <div class="grid" id="bestsellers"></div>
     </div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Feroz Ahmad Tantray &bull; <a href="mailto:ferozgu201002@gmail.com">ferozgu201002@gmail.com</a> &bull; <a href="tel:+919858829155">+91 9858829155</a></p>
+    <p>&copy; 2026 Kashmir Feed & Fodder | WhatsApp / Phone: <a href="https://wa.me/919858829155">+91 98588 29155</a></p>
   </footer>
-  <script src="script.js"></script>
+
+  <script src="app.js"></script>
+  <script>
+    const featuredIds = [14, 6, 7, 1];
+    document.getElementById("bestsellers").innerHTML = getProducts()
+      .filter(p => featuredIds.includes(p.id))
+      .map(p => {
+        const inStock = (p.stock === undefined ? 10 : p.stock) > 0;
+        return `
+        <div class="card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <span class="stock-badge ${inStock ? 'in-stock' : 'out-stock'}">${inStock ? 'Stock: ' + p.stock : 'Out of Stock'}</span>
+            <h3>${p.name}</h3>
+            <div class="local-name">${p.local}</div>
+            <p>${p.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">~₹${p.price} / ${p.unit}</span>
+            <button class="btn btn-primary" ${inStock ? '' : 'disabled'} onclick="addToCart(${p.id})">${inStock ? '+ Add' : 'Sold Out'}</button>
+          </div>
+        </div>`;
+      }).join("");
+  </script>
 </body>
 </html>
