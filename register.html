@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register / Buy a Course | Feroz Ahmad Tantray</title>
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Feroz Tantray" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">Feroz <span>Tantray</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">About Me</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="videos.html">Videos</a></li>
+          <li><a href="register.html" class="active">Register / Buy</a></li>
+          <li><a href="resources.html">Projects &amp; Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="section-title" style="margin-top:0;">Buy or Register for a Course</h1>
+    <div class="grid" style="align-items:start;">
+      <div class="form-card">
+        <form id="register-form">
+          <div class="form-group">
+            <label for="reg-name">Student Full Name *</label>
+            <input type="text" id="reg-name" required placeholder="Enter student name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-class">Current Class *</label>
+            <input type="text" id="reg-class" required placeholder="e.g., Class 8" />
+          </div>
+          <div class="form-group">
+            <label for="reg-course">Select Course *</label>
+            <select id="reg-course" required></select>
+          </div>
+          <div class="form-group">
+            <label for="reg-mode">Preferred Learning Mode</label>
+            <select id="reg-mode">
+              <option value="Offline (In-Person)">Offline (In-Person)</option>
+              <option value="Online (Live)">Online (Live)</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Student / Parent Phone Number *</label>
+            <input type="tel" id="reg-phone" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email ID (optional)</label>
+            <input type="email" id="reg-email" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-notes">Questions or Preferred Timing</label>
+            <textarea id="reg-notes" rows="3" placeholder="Any specific topics or batch timings?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Submit &amp; Confirm on WhatsApp</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Direct Enrollment &amp; Contact</h3>
+        <p><strong>Instructor:</strong> Feroz Ahmad Tantray</p>
+        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919858829155">+91 9858829155</a></p>
+        <p><strong>Email:</strong> <a href="mailto:ferozgu201002@gmail.com">ferozgu201002@gmail.com</a></p>
+        <p><strong>Location:</strong> Anantnag, Jammu &amp; Kashmir</p>
+        <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;" />
+        <h3>How Enrollment Works</h3>
+        <p>1. Submit the form to send your course request straight to my WhatsApp.</p>
+        <p>2. Receive batch timing confirmation and fee payment details (UPI / Bank Transfer / Cash).</p>
+        <p>3. Start your classes and get access to worksheets and project guidance.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Feroz Ahmad Tantray &bull; <a href="mailto:ferozgu201002@gmail.com">ferozgu201002@gmail.com</a> &bull; <a href="tel:+919858829155">+91 9858829155</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

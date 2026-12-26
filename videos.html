@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Lectures | Feroz Ahmad Tantray</title>
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Feroz Tantray" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">Feroz <span>Tantray</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">About Me</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="videos.html" class="active">Videos</a></li>
+          <li><a href="register.html">Register / Buy</a></li>
+          <li><a href="resources.html">Projects &amp; Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="section-title" style="margin-top:0;">Video Lectures &amp; Tutorials</h1>
+    <div id="video-sheet-status" class="notice">Loading latest video lectures...</div>
+
+    <div class="filter-bar">
+      <input type="text" id="video-search" placeholder="Search videos (e.g., Python, Maths, Class 8)..." />
+      <select id="video-subject-filter">
+        <option value="">All Subjects</option>
+      </select>
+    </div>
+
+    <div id="videos-grid" class="video-grid">
+      <div class="card"><p>Loading video lectures...</p></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Feroz Ahmad Tantray &bull; <a href="mailto:ferozgu201002@gmail.com">ferozgu201002@gmail.com</a> &bull; <a href="tel:+919858829155">+91 9858829155</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,48 +1,25 @@
-const CACHE_NAME = "kashmir-feed-network-first";
-const ASSETS = [
-  "./",
-  "index.html",
-  "shop.html",
-  "bulk.html",
-  "about.html",
-  "cart.html",
-  "admin.html",
-  "style.css",
-  "app.js",
-  "manifest.json",
-  "icon.svg"
-];
+// Network-only Service Worker
+// Keeps the website installable as a PWA on phones, while always fetching
+// live data directly from the server and Google Sheets (requires internet).
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
+  // Clear any old caches from previous versions
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
 });
 
-// Network-First: Always fetch the newest file online first.
-// Only fall back to cache if the user is offline.
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  // Always bypass cache and go straight to the network
   event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => caches.match(event.request))
+    fetch(event.request, { cache: "no-store" })
   );
 });
